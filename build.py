@@ -61,7 +61,7 @@ def header(prefix):
 
 FOOTER = (f'<footer><p>障がいがあってもなくても、自然につながれる場所を広島に。</p>'
           f'<p><a href="https://www.instagram.com/ayu19841002/" target="_blank" rel="noopener">Instagram @ayu19841002</a> ・ <a href="https://line.me/R/ti/p/@265aeget" target="_blank" rel="noopener">公式LINE</a></p>'
-          f'<p>© 2026 {SITE} ・ 広島</p><p style="font-size:10px;color:#888">Impact-Site-Verification: 618c1f14-062a-43b3-b7a1-1392ef60203c</p></footer>\n<!-- Impact-Site-Verification: 618c1f14-062a-43b3-b7a1-1392ef60203c -->')
+          f'<p>© 2026 {SITE} ・ 広島</p><p style="font-size:10px;color:#888">Impact-Site-Verification: eb285a4a-7dae-4ef5-91d3-5a9f347ef386</p></footer>\n<!-- Impact-Site-Verification: eb285a4a-7dae-4ef5-91d3-5a9f347ef386 -->')
 
 
 OGP_DEFAULT = "img/ogp.png"  # 共有したときに出る画像（記事に image が無いとき）
@@ -103,7 +103,7 @@ def full_doc(title, desc, css, body, extra_head=""):
 <meta property="og:locale" content="ja_JP">
 <meta property="og:site_name" content="{SITE}">
 <meta name="google-site-verification" content="hpizfolThPj-HkkcKGadPxsuaJqWVsVbDw-ky93iKaU" />
-<meta name='impact-site-verification' value='618c1f14-062a-43b3-b7a1-1392ef60203c'>
+<meta name='impact-site-verification' value='eb285a4a-7dae-4ef5-91d3-5a9f347ef386'>
 {IMPACT_TAG}{GA_TAG}{ADSENSE_TAG}{extra_head}{FONTS}
 <link rel="stylesheet" href="{css}">
 </head>
