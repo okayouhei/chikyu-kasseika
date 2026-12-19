@@ -101,6 +101,7 @@ def full_doc(title, desc, css, body, extra_head=""):
 <meta property="og:locale" content="ja_JP">
 <meta property="og:site_name" content="{SITE}">
 <meta name="google-site-verification" content="hpizfolThPj-HkkcKGadPxsuaJqWVsVbDw-ky93iKaU" />
+<meta name='impact-site-verification' value='618c1f14-062a-43b3-b7a1-1392ef60203c'>
 {GA_TAG}{ADSENSE_TAG}{extra_head}{FONTS}
 <link rel="stylesheet" href="{css}">
 </head>
