@@ -78,6 +78,8 @@ GA_TAG = ('<script async src="https://www.googletagmanager.com/gtag/js?id=G-NY83
 ADSENSE_TAG = ('<meta name="google-adsense-account" content="ca-pub-4221770714209014">\n'
                '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4221770714209014" crossorigin="anonymous"></script>\n')
 
+IMPACT_TAG = ("<script type=\"text/javascript\">(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A8482635-5372-448a-966a-f33258d485c41.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');</script>\n")
+
 def share_tags(url, image, kind="website"):
     img = BASE + (image or OGP_DEFAULT)
     return (f'<meta property="og:type" content="{kind}">\n'
@@ -102,7 +104,7 @@ def full_doc(title, desc, css, body, extra_head=""):
 <meta property="og:site_name" content="{SITE}">
 <meta name="google-site-verification" content="hpizfolThPj-HkkcKGadPxsuaJqWVsVbDw-ky93iKaU" />
 <meta name='impact-site-verification' value='618c1f14-062a-43b3-b7a1-1392ef60203c'>
-{GA_TAG}{ADSENSE_TAG}{extra_head}{FONTS}
+{IMPACT_TAG}{GA_TAG}{ADSENSE_TAG}{extra_head}{FONTS}
 <link rel="stylesheet" href="{css}">
 </head>
 <body>
