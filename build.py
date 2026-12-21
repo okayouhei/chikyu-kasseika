@@ -60,7 +60,7 @@ def header(prefix):
 
 
 FOOTER = (f'<footer><p>障がいがあってもなくても、自然につながれる場所を広島に。</p>'
-          f'<p><a href="https://www.instagram.com/ayu19841002/" target="_blank" rel="noopener">Instagram @ayu19841002</a> ・ <a href="https://line.me/R/ti/p/@265aeget" target="_blank" rel="noopener">公式LINE</a></p>'
+          f'<p><a href="https://www.instagram.com/ayu19841002/" target="_blank" rel="noopener">Instagram @ayu19841002</a> ・ <a href="https://line.me/R/ti/p/@265aeget" target="_blank" rel="noopener">公式LINE</a> ・ <a href="https://okayouhei.github.io/chikyu-kasseika/privacy.html">プライバシーポリシー</a></p>'
           f'<p>© 2026 {SITE} ・ 広島</p><p style="font-size:10px;color:#888">Impact-Site-Verification: eb285a4a-7dae-4ef5-91d3-5a9f347ef386</p></footer>\n<!-- Impact-Site-Verification: eb285a4a-7dae-4ef5-91d3-5a9f347ef386 -->')
 
 
@@ -169,6 +169,10 @@ def build():
         (out / "arigatou.html").write_text(full_doc(f"政治に疑問を持つあなたへ｜ありが党 – 政治を、もっと身近に（広島）",
             "政治がよくわからない、声を上げても変わらないのでは――そんな疑問を持つ人へ。広島から始める政治の仲間づくり「ありが党」は、むずかしい言葉を使わず、暮らしの困りごとを聞くところから始めています。",
             "style.css", ari_body, share_tags(BASE + "arigatou.html", None)), encoding="utf-8")
+        priv_src = (ROOT / "privacy.html").read_text(encoding="utf-8")
+        (out / "privacy.html").write_text(full_doc(f"プライバシーポリシー｜{SITE}",
+            "地球活性化実行委員会ホームページのプライバシーポリシー。アクセス解析・広告・個人情報の取り扱いについて。",
+            "style.css", header("") + "\n" + priv_src + "\n" + FOOTER, share_tags(BASE + "privacy.html", None)), encoding="utf-8")
         (out / "blog" / "index.html").write_text(full_doc(f"活動ブログ｜{SITE}", f"{SITE}（広島）の活動ブログ。", "../style.css", list_body(posts, "../"), share_tags(BASE + "blog/index.html", None)), encoding="utf-8")
         for p in posts:
             (out / "blog" / f'{p["slug"]}.html').write_text(
@@ -177,7 +181,7 @@ def build():
     # 検索エンジン向け
     docs = ROOT / "docs"
     newest = posts[0]["date"] if posts else None
-    urls = [(BASE, newest), (BASE + "arigatou.html", newest), (BASE + "blog/index.html", newest), (BASE + "meishi/", None)] + [(BASE + f'blog/{p["slug"]}.html', p["date"]) for p in posts]
+    urls = [(BASE, newest), (BASE + "arigatou.html", newest), (BASE + "blog/index.html", newest), (BASE + "meishi/", None), (BASE + "privacy.html", newest)] + [(BASE + f'blog/{p["slug"]}.html', p["date"]) for p in posts]
     (docs / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>\n" for u, d in urls) + "</urlset>\n", encoding="utf-8")
     (docs / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
