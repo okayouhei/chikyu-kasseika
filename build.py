@@ -8,7 +8,7 @@ import markdown
 ROOT = pathlib.Path(__file__).parent
 SITE = "地球活性化実行委員会"
 BASE = "https://okayouhei.github.io/chikyu-kasseika/"
-DESC = "広島の市民グループ「地球活性化実行委員会」。障がいがあってもなくても自然につながれる場所づくりと、活動ブログ、仲間募集。呼びかけ人は岡ちゃん。"
+DESC = "広島の市民グループ「地球活性化実行委員会」と政治の仲間づくり「ありが党」。障がいがあってもなくても自然につながれる場所づくり、暮らしと政治のブログ、仲間100人募集。呼びかけ人は岡ちゃん。"
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">')
@@ -60,7 +60,7 @@ def header(prefix):
 
 
 FOOTER = (f'<footer><p>障がいがあってもなくても、自然につながれる場所を広島に。</p>'
-          f'<p><a href="https://www.instagram.com/ayu19841002/" target="_blank" rel="noopener">Instagram @ayu19841002</a> ・ <a href="https://line.me/R/ti/p/@265aeget" target="_blank" rel="noopener">公式LINE</a> ・ <a href="https://okayouhei.github.io/chikyu-kasseika/privacy.html">プライバシーポリシー</a></p>'
+          f'<p><a href="https://okayouhei.github.io/chikyu-kasseika/arigatou.html">ありが党・仲間募集</a> ・ <a href="https://okayouhei.github.io/chikyu-kasseika/blog/index.html">ブログ一覧</a> ・ <a href="https://www.instagram.com/ayu19841002/" target="_blank" rel="noopener">Instagram @ayu19841002</a> ・ <a href="https://line.me/R/ti/p/@265aeget" target="_blank" rel="noopener">公式LINE</a> ・ <a href="https://okayouhei.github.io/chikyu-kasseika/privacy.html">プライバシーポリシー</a></p>'
           f'<p>© 2026 {SITE} ・ 広島</p><p style="font-size:10px;color:#888">Impact-Site-Verification: eb285a4a-7dae-4ef5-91d3-5a9f347ef386</p></footer>\n<!-- Impact-Site-Verification: eb285a4a-7dae-4ef5-91d3-5a9f347ef386 -->')
 
 
@@ -119,11 +119,11 @@ def post_body(p, prefix):
             f'<h1>{html.escape(p["title"])}</h1>'
             + (f'<img class="cover" src="{prefix}{p["image"]}" alt="{html.escape(p["title"])}" width="1200" height="630">' if p.get("image") else "")
             + f'<div class="body">{p["html"]}</div>'
-            f'<a class="back" href="{prefix}blog/index.html">← 記事一覧へ</a></main>\n' + FOOTER)
+            f'<p><a href="{prefix}arigatou.html">ありが党・仲間100人募集はこちら</a></p><a class="back" href="{prefix}blog/index.html">← 記事一覧へ</a></main>\n' + FOOTER)
 
 
 def list_body(posts, prefix):
-    return (header(prefix) + '\n<main class="wrap article"><p class="kicker">BLOG</p><h1>活動ブログ</h1>'
+    return (header(prefix) + '\n<main class="wrap article"><p class="kicker">BLOG</p><h1>ありが党 ネット街頭演説・活動ブログ</h1><p>広島の暮らしに関わる政治の動きを、物価・介護・医療・福祉・仕事などのテーマで、やさしい言葉でまとめています。</p>'
             f'<div class="body" style="max-width:none">{cards(posts, "")}</div></main>\n' + FOOTER)
 
 
@@ -166,14 +166,14 @@ def build():
             mark = '  <section class="ari-warm" id="ari-join">'
             ari_src = ari_src.replace(mark, enz_html + mark, 1) if mark in ari_src else ari_src
         ari_body = header("") + "\n" + ari_src + "\n" + FOOTER
-        (out / "arigatou.html").write_text(full_doc(f"政治に疑問を持つあなたへ｜ありが党 – 政治を、もっと身近に（広島）",
-            "政治がよくわからない、声を上げても変わらないのでは――そんな疑問を持つ人へ。広島から始める政治の仲間づくり「ありが党」は、むずかしい言葉を使わず、暮らしの困りごとを聞くところから始めています。",
+        (out / "arigatou.html").write_text(full_doc(f"ありが党｜広島の政治の仲間募集・政治を、もっと身近に",
+            "ありが党は広島で始めた政治の仲間づくり。2027年4月の広島市議会選挙に向けて仲間100人を募集しています。障がいがあってもなくても、男性も女性も関係ありません。家からスマホで小さく参加できます。暮らしの困りごとを聞くところから始めています。",
             "style.css", ari_body, share_tags(BASE + "arigatou.html", None)), encoding="utf-8")
         priv_src = (ROOT / "privacy.html").read_text(encoding="utf-8")
         (out / "privacy.html").write_text(full_doc(f"プライバシーポリシー｜{SITE}",
             "地球活性化実行委員会ホームページのプライバシーポリシー。アクセス解析・広告・個人情報の取り扱いについて。",
             "style.css", header("") + "\n" + priv_src + "\n" + FOOTER, share_tags(BASE + "privacy.html", None)), encoding="utf-8")
-        (out / "blog" / "index.html").write_text(full_doc(f"活動ブログ｜{SITE}", f"{SITE}（広島）の活動ブログ。", "../style.css", list_body(posts, "../"), share_tags(BASE + "blog/index.html", None)), encoding="utf-8")
+        (out / "blog" / "index.html").write_text(full_doc("ありが党 ネット街頭演説・活動ブログ｜広島の暮らしと政治", "広島のありが党「ネット街頭演説」と地球活性化実行委員会の活動ブログ。物価・介護・医療・福祉・仕事など、暮らしに関わる政治の動きをやさしい言葉で毎日まとめています。", "../style.css", list_body(posts, "../"), share_tags(BASE + "blog/index.html", None)), encoding="utf-8")
         for p in posts:
             (out / "blog" / f'{p["slug"]}.html').write_text(
                 full_doc(f'{p["title"]}｜{SITE}', p.get("summary", DESC), "../style.css", post_body(p, "../"),
