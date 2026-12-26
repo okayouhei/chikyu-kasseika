@@ -1,4 +1,4 @@
-"""地球活性化実行委員会サイトのビルド。
+"""🐱ねこの安佐みなみくをねっこからカエル会🐸サイトのビルド。
 posts/*.md（先頭に title / date / summary、表紙画像があれば image: img/blog/○○.png）を読み、docs/（GitHub Pagesで公開）と artifact/（プレビュー用）を作る。
 使い方: python3 build.py
 """
@@ -6,9 +6,9 @@ import html, json, pathlib, re, shutil
 import markdown
 
 ROOT = pathlib.Path(__file__).parent
-SITE = "地球活性化実行委員会"
+SITE = "🐱ねこの安佐みなみくをねっこからカエル会🐸"
 BASE = "https://okayouhei.github.io/chikyu-kasseika/"
-DESC = "広島の市民グループ「地球活性化実行委員会」と、岡ちゃんが入って一緒に活動する「🐱ねこの安佐みなみくをねっこからカエル会🐸」。障がいがあってもなくても自然につながれる場所づくり、暮らしと政治のブログ、仲間100人募集（現在0人）。"
+DESC = "岡ちゃんが入って一緒に活動する「🐱ねこの安佐みなみくをねっこからカエル会🐸」。障がいがあってもなくても自然につながれる場所づくり、暮らしと政治のブログ、仲間100人募集（現在0人）。"
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">')
@@ -171,9 +171,9 @@ def build():
             "style.css", ari_body, share_tags(BASE + "arigatou.html", None)), encoding="utf-8")
         priv_src = (ROOT / "privacy.html").read_text(encoding="utf-8")
         (out / "privacy.html").write_text(full_doc(f"プライバシーポリシー｜{SITE}",
-            "地球活性化実行委員会ホームページのプライバシーポリシー。アクセス解析・広告・個人情報の取り扱いについて。",
+            "🐱ねこの安佐みなみくをねっこからカエル会🐸ホームページのプライバシーポリシー。アクセス解析・広告・個人情報の取り扱いについて。",
             "style.css", header("") + "\n" + priv_src + "\n" + FOOTER, share_tags(BASE + "privacy.html", None)), encoding="utf-8")
-        (out / "blog" / "index.html").write_text(full_doc("🐱ねこの安佐みなみくをねっこからカエル会🐸 ネット街頭演説・活動ブログ｜広島の暮らしと政治", "広島の🐱ねこの安佐みなみくをねっこからカエル会🐸「ネット街頭演説」と地球活性化実行委員会の活動ブログ。物価・介護・医療・福祉・仕事など、暮らしに関わる政治の動きをやさしい言葉で毎日まとめています。", "../style.css", list_body(posts, "../"), share_tags(BASE + "blog/index.html", None)), encoding="utf-8")
+        (out / "blog" / "index.html").write_text(full_doc("🐱ねこの安佐みなみくをねっこからカエル会🐸 ネット街頭演説・活動ブログ｜広島の暮らしと政治", "広島の🐱ねこの安佐みなみくをねっこからカエル会🐸「ネット街頭演説」と活動ブログ。物価・介護・医療・福祉・仕事など、暮らしに関わる政治の動きをやさしい言葉で毎日まとめています。", "../style.css", list_body(posts, "../"), share_tags(BASE + "blog/index.html", None)), encoding="utf-8")
         for p in posts:
             (out / "blog" / f'{p["slug"]}.html').write_text(
                 full_doc(f'{p["title"]}｜{SITE}', p.get("summary", DESC), "../style.css", post_body(p, "../"),

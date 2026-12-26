@@ -103,7 +103,7 @@ var Meishi = (function () {
     x.fillStyle = "#fff"; x.font = "700 50px " + disp; x.textAlign = "center";
     x.fillText("カメラで読み取ってください", W / 2, qy + size + pad + 100);
     x.font = "500 36px " + disp; x.fillStyle = "rgba(255,255,255,.75)";
-    x.fillText("QR名刺メーカー｜地球活性化実行委員会", W / 2, H - 120);
+    x.fillText("QR名刺メーカー｜🐱ねこの安佐みなみくをねっこからカエル会🐸", W / 2, H - 120);
     return cv.toDataURL("image/png");
   }
 
