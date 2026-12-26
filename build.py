@@ -8,7 +8,7 @@ import markdown
 ROOT = pathlib.Path(__file__).parent
 SITE = "地球活性化実行委員会"
 BASE = "https://okayouhei.github.io/chikyu-kasseika/"
-DESC = "広島の市民グループ「地球活性化実行委員会」と政治の仲間づくり「🐱ねこの安佐みなみくをねっこからカエル会🐸」。障がいがあってもなくても自然につながれる場所づくり、暮らしと政治のブログ、仲間100人募集。呼びかけ人は岡ちゃん。"
+DESC = "広島の市民グループ「地球活性化実行委員会」と、岡ちゃんが入って一緒に活動する「🐱ねこの安佐みなみくをねっこからカエル会🐸」。障がいがあってもなくても自然につながれる場所づくり、暮らしと政治のブログ、仲間100人募集（現在0人）。"
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">')
@@ -167,7 +167,7 @@ def build():
             ari_src = ari_src.replace(mark, enz_html + mark, 1) if mark in ari_src else ari_src
         ari_body = header("") + "\n" + ari_src + "\n" + FOOTER
         (out / "arigatou.html").write_text(full_doc(f"🐱ねこの安佐みなみくをねっこからカエル会🐸｜広島の政治の仲間募集・政治を、もっと身近に",
-            "🐱ねこの安佐みなみくをねっこからカエル会🐸は広島で始めた政治の仲間づくり。2027年4月の広島市議会選挙に向けて仲間100人を募集しています。障がいがあってもなくても、男性も女性も関係ありません。家からスマホで小さく参加できます。暮らしの困りごとを聞くところから始めています。",
+            "岡ちゃんが入って一緒に活動する「🐱ねこの安佐みなみくをねっこからカエル会🐸」のページ。2027年4月の広島市議会選挙に向けて仲間100人を募集しています（現在0人）。障がいがあってもなくても、男性も女性も関係ありません。家からスマホで小さく参加できます。暮らしの困りごとを聞くところから始めています。",
             "style.css", ari_body, share_tags(BASE + "arigatou.html", None)), encoding="utf-8")
         priv_src = (ROOT / "privacy.html").read_text(encoding="utf-8")
         (out / "privacy.html").write_text(full_doc(f"プライバシーポリシー｜{SITE}",
