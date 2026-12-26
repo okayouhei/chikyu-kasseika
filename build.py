@@ -130,9 +130,9 @@ def list_body(posts, prefix):
 def build():
     posts = load_posts()
     home = (ROOT / "home.html").read_text(encoding="utf-8").replace("{{POSTS}}", cards(posts[:5], "blog/"))
-    org = json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": SITE,
-                      "areaServed": "広島", "description": DESC,
-                      "founder": {"@type": "Person", "name": "岡ちゃん"}}, ensure_ascii=False)
+    org = json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": SITE,
+                      "alternateName": SITE.strip("🐱🐸"), "url": BASE, "description": DESC,
+                      "author": {"@type": "Person", "name": "岡ちゃん"}}, ensure_ascii=False)
 
     for out, kind in ((ROOT / "docs", "dist"), (ROOT / "artifact", "artifact")):
         keep = None
@@ -153,7 +153,7 @@ def build():
             shutil.copytree(ROOT / "meishi", out / "meishi")
         home_body = header("") + "\n" + home + "\n" + FOOTER
         if kind == "dist":
-            (out / "index.html").write_text(full_doc(f"{SITE}｜広島から、障がいがあってもなくてもつながれる場所を", DESC, "style.css", home_body,
+            (out / "index.html").write_text(full_doc(f"{SITE}｜岡ちゃんの活動ページ（広島）", DESC, "style.css", home_body,
                                                      share_tags(BASE, None) + f'<script type="application/ld+json">{org}</script>\n'), encoding="utf-8")
         else:  # プレビュー用: doctype なし（公開時に包まれる）
             (out / "page.html").write_text(f"<title>{SITE}</title>\n{FONTS}\n<link rel=\"stylesheet\" href=\"style.css\">\n{home_body}\n", encoding="utf-8")
