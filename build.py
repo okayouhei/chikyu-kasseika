@@ -56,7 +56,7 @@ def cards(posts, prefix):
 def header(prefix):
     return (f'<header><div class="wrap"><a class="logo" href="{prefix}index.html">{SITE}</a>'
             f'<nav aria-label="メニュー"><a href="{prefix}index.html#about">岡ちゃん</a><a href="{prefix}index.html#event">イベント</a>'
-            f'<a href="{prefix}blog/index.html">ブログ</a><a href="{prefix}index.html#join">仲間募集</a><a href="{prefix}arigatou.html">🐱ねこの安佐みなみくをねっこからカエル会🐸</a><a href="{prefix}index.html#contact">連絡先</a></nav></div></header>')
+            f'<a href="{prefix}seisaku.html">政策</a><a href="{prefix}blog/index.html">ブログ</a><a href="{prefix}index.html#join">仲間募集</a><a href="{prefix}arigatou.html">🐱ねこの安佐みなみくをねっこからカエル会🐸</a><a href="{prefix}index.html#contact">連絡先</a></nav></div></header>')
 
 
 FOOTER = (f'<footer><p>障がいがあってもなくても、自然につながれる場所を広島に。</p>'
@@ -169,6 +169,10 @@ def build():
         (out / "arigatou.html").write_text(full_doc(f"🐱ねこの安佐みなみくをねっこからカエル会🐸｜広島の政治の仲間募集・政治を、もっと身近に",
             "岡ちゃんが入って一緒に活動する「🐱ねこの安佐みなみくをねっこからカエル会🐸」のページ。2027年4月の広島市議会選挙に向けて仲間100人を募集しています（現在0人）。障がいがあってもなくても、男性も女性も関係ありません。家からスマホで小さく参加できます。暮らしの困りごとを聞くところから始めています。",
             "style.css", ari_body, share_tags(BASE + "arigatou.html", None)), encoding="utf-8")
+        sei_src = (ROOT / "seisaku.html").read_text(encoding="utf-8")
+        (out / "seisaku.html").write_text(full_doc("政策｜🐱ねこの安佐みなみくをねっこからカエル会🐸｜政治は、暮らしの困りごとから",
+            "岡ちゃんが入って一緒に活動する「🐱ねこの安佐みなみくをねっこからカエル会🐸」の政策。柱は物価と暮らし、障がいがあっても参加できるまち、政治をもっと身近に。2027年4月の広島市議会選挙に向けて、仲間100人（現在0人）と暮らしの声100件を募集しています。家からスマホで参加できます。",
+            "style.css", header("") + "\n" + sei_src + "\n" + FOOTER, share_tags(BASE + "seisaku.html", None)), encoding="utf-8")
         priv_src = (ROOT / "privacy.html").read_text(encoding="utf-8")
         (out / "privacy.html").write_text(full_doc(f"プライバシーポリシー｜{SITE}",
             "🐱ねこの安佐みなみくをねっこからカエル会🐸ホームページのプライバシーポリシー。アクセス解析・広告・個人情報の取り扱いについて。",
@@ -181,7 +185,7 @@ def build():
     # 検索エンジン向け
     docs = ROOT / "docs"
     newest = posts[0]["date"] if posts else None
-    urls = [(BASE, newest), (BASE + "arigatou.html", newest), (BASE + "blog/index.html", newest), (BASE + "meishi/", None), (BASE + "privacy.html", newest)] + [(BASE + f'blog/{p["slug"]}.html', p["date"]) for p in posts]
+    urls = [(BASE, newest), (BASE + "arigatou.html", newest), (BASE + "seisaku.html", newest), (BASE + "blog/index.html", newest), (BASE + "meishi/", None), (BASE + "privacy.html", newest)] + [(BASE + f'blog/{p["slug"]}.html', p["date"]) for p in posts]
     (docs / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>\n" for u, d in urls) + "</urlset>\n", encoding="utf-8")
     (docs / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
