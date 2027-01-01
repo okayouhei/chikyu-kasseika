@@ -1,0 +1,109 @@
+<main class="ari">
+  <div class="ari-hero">
+    <div class="wrap">
+      <span class="ari-badge">広島市安佐南区</span>
+      <h1 class="ari-h1-s">安佐南区の暮らしと、4月の選挙</h1>
+      <p class="ari-copy">困っていること、ここから教えてください</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap stack">
+      <p>岡ちゃんです。電動車椅子で暮らしています。僕は安佐南区の外に住んでいて、「🐱ねこの安佐みなみくをねっこからカエル会🐸」の運営ボランティアとして、発信を手伝っています。</p>
+      <p>だから、安佐南区のことは、住んでいる皆さんに教えてもらうところから始めます。</p>
+      <div class="ctas">
+        <a class="btn btn-main" href="#koe">困りごとを送る</a>
+        <a class="btn btn-sub" href="#senkyo">4月の選挙を見る</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="suuji">
+    <div class="wrap stack">
+      <h2>数字で見る安佐南区</h2>
+      <div class="stats">
+        <div class="stat"><b>24万1,105人</b><span>住んでいる人（2026年3月末）</span></div>
+        <div class="stat"><b>22.3％</b><span>65歳以上の割合（2026年3月末）</span></div>
+        <div class="stat"><b>6,985人</b><span>身体障害者手帳を持つ人（2026年3月末）</span></div>
+        <div class="stat"><b>34.16％</b><span>前回の市議会議員選挙の投票率（2023年）</span></div>
+      </div>
+      <p>前回の市議会議員選挙で投票した人は、およそ3人に1人でした。声が届いていない人が、まだたくさんいると僕は思っています。</p>
+      <p class="note">出典：<a href="https://www.city.hiroshima.lg.jp/_res/projects/default_project/_page_/001/007/511/2026amgaiyo2.pdf" target="_blank" rel="noopener">広島市「安佐南区の概要」令和8年度版</a></p>
+    </div>
+  </section>
+
+  <section class="ari-sky" id="chiku">
+    <div class="wrap stack">
+      <h2>皆さんに聞きたいこと</h2>
+      <p>広島市の計画には、区の課題として次のようなことが書かれています。実際の暮らしではどうか、教えてください。</p>
+      <h3>大雨のとき、安心して避難できますか？</h3>
+      <p>2014年8月の豪雨では、丘陵地の住宅地が大きな被害を受けました。市は今後も土砂災害の心配があるとしています。車椅子の人や高齢の人は、どう避難するか。僕も気になるところです。</p>
+      <h3>ご近所とのつながりはありますか？</h3>
+      <p>町内会・自治会に入っている世帯は46.8％で、市全体の53.1％より低くなっています（2023年）。</p>
+      <h3>年をとっても、住み続けられそうですか？</h3>
+      <p>高齢者の人数は、8つの区でいちばん多いです。戸山地区では、人口が減り、空き家も増えています。</p>
+      <p class="note">出典：<a href="https://www.city.hiroshima.lg.jp/_res/projects/default_project/_page_/001/007/481/1007481_1.pdf" target="_blank" rel="noopener">広島市「安佐南区まちづくりアクションプラン」（2025年3月）</a></p>
+    </div>
+  </section>
+
+  <section class="ari-voice" id="koe">
+    <div class="wrap stack">
+      <h2>安佐南区の困りごとを送る</h2>
+      <p>「ここの段差が困る」「バスが少ない」など、一言で大丈夫です。</p>
+      <form class="ari-form" id="koe-form">
+        <label for="koe-area">どの地区のことですか</label>
+        <select id="koe-area">
+          <option>祇園</option><option>安古市</option><option>佐東</option><option>沼田</option><option>わからない・そのほか</option>
+        </select>
+        <label for="koe-text">困っていること</label>
+        <textarea id="koe-text" rows="5" placeholder="例：歩道が狭くて、車椅子で通れない所がある" required></textarea>
+        <button type="submit" class="btn btn-ari">メールで送る</button>
+        <p class="note">ボタンを押すと、メールのアプリが開きます。お名前や住所は書かなくて大丈夫です。メールアドレスは僕に伝わります。</p>
+      </form>
+      <div class="links">
+        <div class="link-row"><b>LINEで送る</b><a href="https://line.me/R/ti/p/@002airut" target="_blank" rel="noopener">公式LINE（@002airut）</a></div>
+        <div class="link-row"><b>Instagram</b><a href="https://www.instagram.com/ayu19841002/" target="_blank" rel="noopener">@ayu19841002（DMでどうぞ）</a></div>
+      </div>
+    </div>
+    <script>
+      document.getElementById('koe-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var t = document.getElementById('koe-text').value.trim();
+        if (!t) return;
+        var a = document.getElementById('koe-area').value;
+        location.href = 'mailto:ayu862987@gmail.com?subject=' + encodeURIComponent('安佐南区の困りごと（' + a + '）') + '&body=' + encodeURIComponent('地区：' + a + '\n\n' + t);
+      });
+    </script>
+  </section>
+
+  <section id="senkyo">
+    <div class="wrap stack">
+      <h2>広島市議会議員選挙は、4月11日（日）</h2>
+      <div class="event">
+        <dl>
+          <dt>告示日</dt><dd>2027年4月2日（金）</dd>
+          <dt>投票日</dt><dd>2027年4月11日（日）</dd>
+          <dt>選ぶ人数</dt><dd>安佐南区から11人</dd>
+          <dt>同じ日</dt><dd>広島県議会議員選挙もあります</dd>
+        </dl>
+      </div>
+      <p>投票日に行けない人は、告示日の翌日から投票日の前日まで、期日前投票ができます。場所と時間は、選挙が近づいたら市の案内で確かめてください。</p>
+      <p>車椅子の人、字を書くのが難しい人、外に出るのが難しい人のための方法もあります。くわしくは<a href="blog/2027-01-01-touhyou-houhou.html">「体が不自由でも投票できる4つの方法」</a>にまとめました。</p>
+      <div class="links">
+        <div class="link-row"><b>投票の相談</b><span>安佐南区選挙管理委員会 <a href="tel:0828314927">082-831-4927</a></span></div>
+      </div>
+      <p class="note">出典：<a href="https://www.soumu.go.jp/main_content/001102023.pdf" target="_blank" rel="noopener">総務省の通知（2026年11月18日）</a>、<a href="https://www.city.hiroshima.lg.jp/shisei/senkyo/1013564.html" target="_blank" rel="noopener">広島市「今後執行予定の主な選挙」</a>、<a href="https://www.city.hiroshima.lg.jp/faq/administration/1001676/1028208/1003248.html" target="_blank" rel="noopener">広島市「投票日当日に投票所へ行けない場合は？」</a></p>
+    </div>
+  </section>
+
+  <section class="ari-warm">
+    <div class="wrap stack">
+      <h2>いっしょに声を集めてくれる人へ</h2>
+      <p>家からスマホで参加できます。困りごとを一つ教えてくれることも、このページを知り合いに送ってくれることも、大きな力になります。</p>
+      <div class="ctas">
+        <a class="btn btn-line" href="https://line.me/R/ti/p/@002airut" target="_blank" rel="noopener">公式LINEで話してみる</a>
+        <a class="btn btn-sub" href="seisaku.html">政策を読む</a>
+      </div>
+    </div>
+  </section>
+</main>
