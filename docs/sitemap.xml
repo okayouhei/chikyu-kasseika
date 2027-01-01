@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://okayouhei.github.io/chikyu-kasseika/</loc><lastmod>2026-12-26</lastmod></url>
-<url><loc>https://okayouhei.github.io/chikyu-kasseika/arigatou.html</loc><lastmod>2026-12-25</lastmod></url>
-<url><loc>https://okayouhei.github.io/chikyu-kasseika/seisaku.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://okayouhei.github.io/chikyu-kasseika/blog/index.html</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://okayouhei.github.io/chikyu-kasseika/</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://okayouhei.github.io/chikyu-kasseika/asaminami.html</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://okayouhei.github.io/chikyu-kasseika/arigatou.html</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://okayouhei.github.io/chikyu-kasseika/seisaku.html</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://okayouhei.github.io/chikyu-kasseika/blog/index.html</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://okayouhei.github.io/chikyu-kasseika/meishi/</loc></url>
+<url><loc>https://okayouhei.github.io/chikyu-kasseika/privacy.html</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://okayouhei.github.io/chikyu-kasseika/blog/2027-01-01-touhyou-houhou.html</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://okayouhei.github.io/chikyu-kasseika/blog/2026-12-30-enzetsu-57.html</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://okayouhei.github.io/chikyu-kasseika/blog/2026-12-29-enzetsu-56.html</loc><lastmod>2026-12-29</lastmod></url>
-<url><loc>https://okayouhei.github.io/chikyu-kasseika/meishi/</loc></url>
 <url><loc>https://okayouhei.github.io/chikyu-kasseika/blog/2026-12-25-enzetsu-53.html</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://okayouhei.github.io/chikyu-kasseika/blog/2026-12-24-enzetsu-52.html</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://okayouhei.github.io/chikyu-kasseika/blog/2026-12-23-enzetsu-51.html</loc><lastmod>2026-12-23</lastmod></url>
@@ -19,6 +22,7 @@
 <url><loc>https://okayouhei.github.io/chikyu-kasseika/blog/2026-12-16-enzetsu-44.html</loc><lastmod>2026-12-16</lastmod></url>
 <url><loc>https://okayouhei.github.io/chikyu-kasseika/blog/2026-12-15-enzetsu-43.html</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://okayouhei.github.io/chikyu-kasseika/blog/2026-12-14-enzetsu-42.html</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://okayouhei.github.io/chikyu-kasseika/blog/2026-12-13-enzetsu-41.html</loc><lastmod>2026-12-13</lastmod></url>
 <url><loc>https://okayouhei.github.io/chikyu-kasseika/blog/2026-12-12-enzetsu-40.html</loc><lastmod>2026-12-12</lastmod></url>
 <url><loc>https://okayouhei.github.io/chikyu-kasseika/blog/2026-12-11-enzetsu-39.html</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://okayouhei.github.io/chikyu-kasseika/blog/2026-12-10-enzetsu-38.html</loc><lastmod>2026-12-10</lastmod></url>
@@ -82,5 +86,4 @@
 <url><loc>https://okayouhei.github.io/chikyu-kasseika/blog/2026-10-18-countdown-14.html</loc><lastmod>2026-10-18</lastmod></url>
 <url><loc>https://okayouhei.github.io/chikyu-kasseika/blog/2026-10-02-hp-open.html</loc><lastmod>2026-10-02</lastmod></url>
 <url><loc>https://okayouhei.github.io/chikyu-kasseika/blog/2026-10-02-alice-garden.html</loc><lastmod>2026-10-02</lastmod></url>
-<url><loc>https://okayouhei.github.io/chikyu-kasseika/privacy.html</loc></url>
 </urlset>
